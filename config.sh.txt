@@ -1,0 +1,29 @@
+#!/bin/bash
+# ------------------------------------------------------------------
+# Configuration à adapter, puis à charger AVANT toute soumission :
+#     source config/config.sh
+# (les variables exportées sont transmises aux jobs SLURM)
+# ------------------------------------------------------------------
+
+# Dossier du dépôt et dossier de travail (données, résultats, logs)
+export REPO_DIR=/chemin/vers/noccaea-busco-phylogeny
+export WORKDIR=/work/user/CHANGEME/phylo_nc
+
+# Lignée BUSCO (même lignée pour TOUS les génomes) : dossier déjà téléchargé
+export BUSCO_LINEAGE_DIR=${WORKDIR}/busco_out/busco_downloads/lineages/embryophyta_odb10
+
+# Modules Genotoul (vérifier avec `search_module <nom>`)
+export MODULE_MINICONDA=devel/Miniconda/Miniconda3
+export MODULE_BUSCO=bioinfo/BUSCO/4.1.4
+export MODULE_MAFFT=bioinfo/MAFFT/7.505
+export MODULE_TRIMAL=bioinfo/trimAl/1.4.1
+export MODULE_IQTREE=bioinfo/IQ-TREE/2.2.2.6
+
+# Échantillons : préfixe des accessions de N. caerulescens, et outgroups
+export NCAE_PREFIX=Noccaea_caerulescens
+export NOCCAEA_OUTGROUP_SAMPLE=Noccaea_praecox   # génome ajouté à la liste "Noccaea"
+export OUTGROUP_NOCCAEA=Noccaea_praecox          # racine de l'arbre Noccaea
+export OUTGROUP_ALL=Carica_papaya                # racine de l'arbre toutes espèces
+
+# Fraction minimale de génomes portant un gène BUSCO single-copy (1.0 = tous)
+export MIN_FRAC=1.0
